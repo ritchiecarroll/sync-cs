@@ -46,7 +46,7 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
     if (s.size - s.cur >= n && s.waiters.Len() == 0) {
         s.cur += n;
         s.mu.Unlock();
-        return default!;
+        return default;
     }
 
     if (n > s.size) {
@@ -57,7 +57,7 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
 
     var ready = new channel<EmptyStruct>(0);
     var w = new waiter(n: n, ready: ready);
-    var elem = Ꮡs.of(Weighted.Ꮡwaiters).PushBack(w);
+    var elem = Ꮡs.Ꮡwaiters.PushBack(w);
     s.mu.Unlock();
 
     var selᴛ2 = done;
@@ -74,7 +74,7 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
         }
         default: {
             var isFront = s.waiters.Front() == elem;
-            Ꮡs.of(Weighted.Ꮡwaiters).Remove(elem);
+            Ꮡs.Ꮡwaiters.Remove(elem);
             if (isFront && s.size > s.cur) {
                 Ꮡs.notifyWaiters();
             }
@@ -93,9 +93,9 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
         default: {
             break;
         }}
-        return default!;
+        return default;
     }}
-    return default!;
+    return default;
 }
 
 public static bool TryAcquire(this ж<Weighted> Ꮡs, int64 n) {
@@ -126,7 +126,7 @@ public static void Release(this ж<Weighted> Ꮡs, int64 n) {
 internal static void notifyWaiters(this ж<Weighted> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
-    while (ᐧ) {
+    for (;;) {
         var next = s.waiters.Front();
         if (next == nil) {
             break;
@@ -138,7 +138,7 @@ internal static void notifyWaiters(this ж<Weighted> Ꮡs) {
         }
 
         s.cur += w.n;
-        Ꮡs.of(Weighted.Ꮡwaiters).Remove(next);
+        Ꮡs.Ꮡwaiters.Remove(next);
         close(w.ready);
     }
 }

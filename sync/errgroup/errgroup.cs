@@ -25,10 +25,10 @@ partial struct Group {
 internal static void done(this ж<Group> Ꮡg) {
     ref var g = ref Ꮡg.DerefOrNull();
 
-    if (g.sem != default!) {
+    if (g.sem != nil) {
         ᐸꟷ(g.sem);
     }
-    Ꮡg.of(Group.Ꮡwg).Done();
+    Ꮡg.Ꮡwg.Done();
 }
 
 public static (ж<Group>, context.Context) WithContext(context.Context ctx) {
@@ -39,8 +39,8 @@ public static (ж<Group>, context.Context) WithContext(context.Context ctx) {
 public static error Wait(this ж<Group> Ꮡg) {
     ref var g = ref Ꮡg.DerefOrNull();
 
-    Ꮡg.of(Group.Ꮡwg).Wait();
-    if (g.cancel != default!) {
+    Ꮡg.Ꮡwg.Wait();
+    if (g.cancel != nil) {
         g.cancel(g.err);
     }
     return g.err;
@@ -49,22 +49,22 @@ public static error Wait(this ж<Group> Ꮡg) {
 public static partial void Go(this ж<Group> Ꮡg, Func<error> f) {
     ref var g = ref Ꮡg.DerefOrNull();
 
-    if (g.sem != default!) {
-        g.sem.ᐸꟷ(new token(nil));
+    if (g.sem != nil) {
+        g.sem.ᐸꟷ(new token());
     }
 
-    Ꮡg.of(Group.Ꮡwg).Add(1);
+    Ꮡg.Ꮡwg.Add(1);
     goǃ(() => {
         GoFrame ᒐ = default;
         try {
             defer(Ꮡg.done, ref ᒐ);
 
             {
-                var err = f(); if (err != default!) {
+                var err = f(); if (err != nil) {
                     var errʗ1 = err;
-                    Ꮡg.of(Group.ᏑerrOnce).Do(() => {
+                    Ꮡg.ᏑerrOnce.Do(() => {
                         Ꮡg.Value.err = errʗ1;
-                        if (Ꮡg.Value.cancel != default!) {
+                        if (Ꮡg.Value.cancel != nil) {
                             Ꮡg.Value.cancel(Ꮡg.Value.err);
                         }
                     });
@@ -79,8 +79,8 @@ public static partial void Go(this ж<Group> Ꮡg, Func<error> f) {
 public static partial bool TryGo(this ж<Group> Ꮡg, Func<error> f) {
     ref var g = ref Ꮡg.DerefOrNull();
 
-    if (g.sem != default!) {
-        var selᴛ1 = g.sem.ᐸꟷ(new token(nil), ꓸꓸꓸ);
+    if (g.sem != nil) {
+        var selᴛ1 = g.sem.ᐸꟷ(new token(), ꓸꓸꓸ);
         switch (trySelect(selᴛ1)) {
         case 0: {
             break;
@@ -90,18 +90,18 @@ public static partial bool TryGo(this ж<Group> Ꮡg, Func<error> f) {
         }}
     }
 
-    Ꮡg.of(Group.Ꮡwg).Add(1);
+    Ꮡg.Ꮡwg.Add(1);
     goǃ(() => {
         GoFrame ᒐ = default;
         try {
             defer(Ꮡg.done, ref ᒐ);
 
             {
-                var err = f(); if (err != default!) {
+                var err = f(); if (err != nil) {
                     var errʗ1 = err;
-                    Ꮡg.of(Group.ᏑerrOnce).Do(() => {
+                    Ꮡg.ᏑerrOnce.Do(() => {
                         Ꮡg.Value.err = errʗ1;
-                        if (Ꮡg.Value.cancel != default!) {
+                        if (Ꮡg.Value.cancel != nil) {
                             Ꮡg.Value.cancel(Ꮡg.Value.err);
                         }
                     });
@@ -116,7 +116,7 @@ public static partial bool TryGo(this ж<Group> Ꮡg, Func<error> f) {
 
 public static void SetLimit(this ref Group g, nint n) {
     if (n < 0) {
-        g.sem = default!;
+        g.sem = default;
         return;
     }
     {
