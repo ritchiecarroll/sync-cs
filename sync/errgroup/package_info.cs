@@ -53,7 +53,7 @@ using static go.golang.org.x.sync.errgroup_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/errgroup/errgroup.go", "errgroup.cs", "ABhIooKUAAIQgoKqooKClAACGKKCpoKiAAEcgIKSgoLovqKC2LiCopSAgpKCguiSAAIWgoKClICCpA==", "78-101:1;94-99:1.1;119-130:1;123-128:1.1")]
+[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/errgroup/errgroup.go", "errgroup.cs", "ABdIooKUAAIQgoKqooKClAACGKKCpoKiAAEcgIKSgoLovqKC2LiCopSAgpKCguiSAAIWgoKClIKU", "78-101:1;94-99:1.1;119-130:1;123-128:1.1")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.sync;

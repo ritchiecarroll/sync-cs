@@ -15,7 +15,7 @@ This repository is not affiliated with or endorsed by The Go Authors, the mainta
 ## NuGet
 
 Published as [`nugetgo.golang.org.x.sync`](https://www.nuget.org/packages/nugetgo.golang.org.x.sync) 0.19.0, rebuilt
-as 0.19.0.2 from this repository's tag `nuget-0.19.0.2`. A rebuild of the same Go version adds a fourth, revision
+as 0.19.0.3 from this repository's tag `nuget-0.19.0.3`. A rebuild of the same Go version adds a fourth, revision
 part: `0.19.0.N`, where N counts up from 1. The package holds four assemblies, one per package of the module:
 `errgroup`, `semaphore`, `singleflight` and `syncmap`. The module has no root package.
 
@@ -41,20 +41,20 @@ nearest `Directory.Build.targets` above its own directory, which is the root one
 
 ```
 cd sync
-dotnet build errgroup/golang.org.x.sync.errgroup.csproj -c Release -p:GoStdLibVersion=1.26.10.2
-dotnet build semaphore/golang.org.x.sync.semaphore.csproj -c Release -p:GoStdLibVersion=1.26.10.2
-dotnet build singleflight/golang.org.x.sync.singleflight.csproj -c Release -p:GoStdLibVersion=1.26.10.2
-dotnet build syncmap/golang.org.x.sync.syncmap.csproj -c Release -p:GoStdLibVersion=1.26.10.2
+dotnet build errgroup/golang.org.x.sync.errgroup.csproj -c Release -p:GoStdLibVersion=1.26.10.3
+dotnet build semaphore/golang.org.x.sync.semaphore.csproj -c Release -p:GoStdLibVersion=1.26.10.3
+dotnet build singleflight/golang.org.x.sync.singleflight.csproj -c Release -p:GoStdLibVersion=1.26.10.3
+dotnet build syncmap/golang.org.x.sync.syncmap.csproj -c Release -p:GoStdLibVersion=1.26.10.3
 ```
 
-The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.10.2` pins the go2cs standard-library
+The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.10.3` pins the go2cs standard-library
 release the package was built against; without it the build takes the newest `1.26.*`.
 
 ## Provenance
 
-Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `1ca308d85f`, the go.* 1.26.10.2
+Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `e1761e9a17`, the go.* 1.26.10.3
 release record, whose runtime, source generators and nugetgo tools it carries unchanged, and built and packed with
-the .NET SDK 10.0.112. The module's Go tests
+the .NET SDK 10.0.403. The module's Go tests
 were converted and compared at the same commit: 27 matched, 1 disclosed, across `errgroup` (5), `semaphore` (7 + 1
 disclosed), `singleflight` (12) and `syncmap` (3). The disclosed test is `semaphore`'s `TestWeightedAcquire`, on
 linux, a runtime-capability divergence: its first call compiles under a 10 ms deadline (see

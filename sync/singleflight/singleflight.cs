@@ -38,10 +38,8 @@ internal static error Unwrap(this ref panicError p) {
 internal static partial error newPanicError(any v) {
     var stack = debug.Stack();
 
-    {
-        nint line = bytes.IndexByte(stack[..], (byte)'\n'); if (line >= 0) {
-            stack = stack.slice(line + 1);
-        }
+    nint line = bytes.IndexByte(stack[..], (byte)'\n'); if (line >= 0) {
+        stack = stack.slice(line + 1);
     }
     return new panicErrorжerror(Ꮡ(new panicError(value: v, stack: stack)));
 }
@@ -72,21 +70,17 @@ public static (any v, error err, bool shared) Do(this ж<Group> Ꮡg, @string ke
     if (g.m == nil) {
         g.m = new map<@string, ж<call>>();
     }
-    {
-        var (cΔ1, ok) = g.m[key, ꟷ]; if (ok) {
-            cΔ1.dups++;
-            g.mu.Unlock();
-            cΔ1.Ꮡwg.Wait();
+    var (cΔ1, ok) = g.m[key, ꟷ]; if (ok) {
+        cΔ1.dups++;
+        g.mu.Unlock();
+        cΔ1.Ꮡwg.Wait();
 
-            {
-                var (e, okΔ1) = cΔ1.err._<ж<panicError>>(ᐧ); if (okΔ1) {
-                    throw panic(e.OrTypedNil());
-                } else if (AreEqual(cΔ1.err, errGoexit)) {
-                    runtime.Goexit();
-                }
-            }
-            return (cΔ1.val, cΔ1.err, true);
+        var (e, okΔ1) = cΔ1.err._<ж<panicError>>(ᐧ); if (okΔ1) {
+            throw panic(e.OrTypedNil());
+        } else if (AreEqual(cΔ1.err, errGoexit)) {
+            runtime.Goexit();
         }
+        return (cΔ1.val, cΔ1.err, true);
     }
     var c = @new<call>();
     c.Ꮡwg.Add(1);
@@ -105,15 +99,13 @@ public static partial /*<-*/channel<Result> DoChan(this ж<Group> Ꮡg, @string 
     if (g.m == nil) {
         g.m = new map<@string, ж<call>>();
     }
-    {
-        var (cΔ1, ok) = g.m[key, ꟷ]; if (ok) {
-            cΔ1.dups++;
-            cΔ1.chans = append(cΔ1.chans, ch.AsSendOnly());
-            g.mu.Unlock();
-            return ch.AsRecvOnly();
-        }
+    var (cΔ1, ok) = g.m[key, ꟷ]; if (ok) {
+        cΔ1.dups++;
+        cΔ1.chans = append(cΔ1.chans, ch.AsSendOnly());
+        g.mu.Unlock();
+        return ch.AsRecvOnly();
     }
-    var c = Ꮡ(new call(chans: slice<channel/*<-*/<Result>>([ch])));
+    var c = Ꮡ(new call(chans: [ch]));
     c.Ꮡwg.Add(1);
     g.m[key] = c;
     g.mu.Unlock();
@@ -153,7 +145,7 @@ internal static void doCall(this ж<Group> Ꮡg, ж<call> c, @string key, Func<(
                         }
                     } else if (AreEqual(c.Value.err, errGoexit)) {
                     } else {
-                        foreach (var (_, ch) in c.Value.chans) {
+                        foreach (var (_, ch) in range(c.Value.chans)) {
                             ch.ᐸꟷ(new Result(c.Value.val, c.Value.err, c.Value.dups > 0));
                         }
                     }
@@ -168,10 +160,8 @@ internal static void doCall(this ж<Group> Ꮡg, ж<call> c, @string key, Func<(
             try {
                 defer(() => {
                     if (!normalReturn) {
-                        {
-                            var r = recover(); if (r != nil) {
-                                c.Value.err = newPanicError(r);
-                            }
+                        var r = recover(); if (r != nil) {
+                            c.Value.err = newPanicError(r);
                         }
                     }
                 }, ref ᒐ);

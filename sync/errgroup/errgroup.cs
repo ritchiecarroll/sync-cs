@@ -7,7 +7,6 @@ namespace go.golang.org.x.sync;
 using context = context_package;
 using fmt = fmt_package;
 using sync = sync_package;
-using System.Runtime.CompilerServices;
 
 partial class errgroup_package {
 
@@ -119,10 +118,8 @@ public static void SetLimit(this ref Group g, nint n) {
         g.sem = default;
         return;
     }
-    {
-        nint active = len(g.sem); if (active != 0) {
-            throw panic(fmt.Errorf("errgroup: modify limit while %v goroutines in the group are still active"u8, active));
-        }
+    nint active = len(g.sem); if (active != 0) {
+        throw panic(fmt.Errorf("errgroup: modify limit while %v goroutines in the group are still active"u8, active));
     }
     g.sem = new channel<token>(n);
 }

@@ -55,7 +55,7 @@ using static go.golang.org.x.sync.singleflight_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/singleflight/singleflight.go", "singleflight.cs", "ABEoAAYUgqaCgoKmpoKagIKkABVOooKClICCgoKUgIKCgqSkgoKClIKuooKCgpSAgoKCgqSCgoKUlKiigpikgqaCgoKCpoCGgoKUlJiC1qSiggAAEICC2oKipIK0qqKCgg==", "150-180:1;182-200:2;183-196:2.1", "", "", "149:39")]
+[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/singleflight/singleflight.go", "singleflight.cs", "ABEoAAYUgqaCgoKmpoKagpQAFU6igoKUgoKClIKCgpSUgoKClIKuooKCgpSCgoKClIKCgpSUqKKCmKSCpoKCgoKmgIaCgpSUmILWpKKCAAAQgsqCoqSCtKqigoI=", "150-180:1;182-200:2;183-196:2.1", "", "", "141:39", "124:64,125:13,161:29,162:21")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.sync;

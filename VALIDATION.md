@@ -9,10 +9,10 @@ Both sides of every reading were built with `-tags purego,math_big_pure_go,safe`
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `golang.org/x/sync/errgroup` | 5 | 0 | `sha256-72170c1afa30ecd2eba3d2129bb08e0215ce21d21ff5e183720428901981d8b2` | [errgroup.md](errgroup.md) |
-| `golang.org/x/sync/semaphore` | 7 | 1 | `sha256-fea32329cc99afd7396f8290bc08e909cb57392cb20cffac6ce6473cf6ddb2dc` | [semaphore.md](semaphore.md) |
-| `golang.org/x/sync/singleflight` | 12 | 0 | `sha256-7468160a9519329e66101b56010d266785e8b9cc76baef53d8c036642c784d1e` | [singleflight.md](singleflight.md) |
-| `golang.org/x/sync/syncmap` | 3 | 0 | `sha256-67696470b4cc07004ec6c912e2bcfc4fb5c273958ea80974ad48ce87338f0e5a` | [syncmap.md](syncmap.md) |
+| `golang.org/x/sync/errgroup` | 5 | 0 | `sha256-895ade5d54638791d97b29ca7c5b54164e7ec29ae2282986569b7359a6330ffa` | [errgroup.md](errgroup.md) |
+| `golang.org/x/sync/semaphore` | 7 | 1 | `sha256-2280fe09cdcddd438df847fa7e122834cbcb397190c4ac3cd9cc1ed3c2e963f6` | [semaphore.md](semaphore.md) |
+| `golang.org/x/sync/singleflight` | 12 | 0 | `sha256-e835be902c0c21049d3fd5f9c238a393dbcb79aaf82d5d85f9bbe857a58ecf47` | [singleflight.md](singleflight.md) |
+| `golang.org/x/sync/syncmap` | 3 | 0 | `sha256-cd7c0587437f81cd16ea2ab62994be560a62dd6459031ec9efc5c159c306e04f` | [syncmap.md](syncmap.md) |
 
 **Total: 27 matched · 1 disclosed** across 4 package(s).
 
