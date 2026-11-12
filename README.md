@@ -1,5 +1,7 @@
 # sync
 
+[![converted by go2cs](https://go2cs.net/images/go2cs-badge.svg)](https://go2cs.net)
+
 An unofficial C# conversion of the Go module [`golang.org/x/sync`](https://pkg.go.dev/golang.org/x/sync@v0.19.0), produced by [go2cs](https://github.com/ritchiecarroll/go2cs) as a proof of its third-party conversion path.
 
 This repository is not affiliated with or endorsed by The Go Authors, the maintainers of `golang.org/x/sync`, or the Go project. Go users should use the upstream module.
