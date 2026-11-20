@@ -10,8 +10,10 @@ using fmt = fmt_package;
 using runtime = runtime_package;
 using debug = go.runtime.debug_package;
 using sync = sync_package;
-using System.Runtime.CompilerServices;
+using MethodImplAttribute = global::System.Runtime.CompilerServices.MethodImplAttribute;
+using MethodImplOptions = global::System.Runtime.CompilerServices.MethodImplOptions;
 using go.runtime;
+using static singleflight_package;
 
 partial class singleflight_package {
 
@@ -21,6 +23,8 @@ partial struct panicError {
     internal any value;
     internal slice<byte> stack;
 }
+
+} partial class singleflightᴛpanicError {
 
 internal static @string Error(this ref panicError p) {
     return fmt.Sprintf("%v\n\n%s"u8, p.value, p.stack);
@@ -34,6 +38,8 @@ internal static error Unwrap(this ref panicError p) {
 
     return err;
 }
+
+} partial class singleflight_package {
 
 internal static partial error newPanicError(any v) {
     var stack = debug.Stack();
@@ -62,6 +68,8 @@ partial struct Result {
     public error Err;
     public bool Shared;
 }
+
+} partial class singleflightᴛGroup {
 
 public static (any v, error err, bool shared) Do(this ж<Group> Ꮡg, @string key, Func<(any, error)> fn) {
     ref var g = ref Ꮡg.DerefOrNull();
@@ -189,4 +197,4 @@ public static void Forget(this ж<Group> Ꮡg, @string key) {
     g.mu.Unlock();
 }
 
-} // end singleflight_package
+} // end singleflightᴛGroup

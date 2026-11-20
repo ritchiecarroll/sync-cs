@@ -7,6 +7,7 @@ namespace go.golang.org.x.sync;
 using context = context_package;
 using fmt = fmt_package;
 using sync = sync_package;
+using static errgroup_package;
 
 partial class errgroup_package {
 
@@ -21,6 +22,8 @@ partial struct Group {
     internal error err;
 }
 
+} partial class errgroupᴛGroup {
+
 internal static void done(this ж<Group> Ꮡg) {
     ref var g = ref Ꮡg.DerefOrNull();
 
@@ -30,10 +33,14 @@ internal static void done(this ж<Group> Ꮡg) {
     Ꮡg.Ꮡwg.Done();
 }
 
+} partial class errgroup_package {
+
 public static (ж<Group>, context.Context) WithContext(context.Context ctx) {
     (ctx, var cancel) = context.WithCancelCause(ctx);
     return (Ꮡ(new Group(cancel: cancel)), ctx);
 }
+
+} partial class errgroupᴛGroup {
 
 public static error Wait(this ж<Group> Ꮡg) {
     ref var g = ref Ꮡg.DerefOrNull();
@@ -124,4 +131,4 @@ public static void SetLimit(this ref Group g, nint n) {
     g.sem = new channel<token>(n);
 }
 
-} // end errgroup_package
+} // end errgroupᴛGroup

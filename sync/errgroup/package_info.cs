@@ -53,7 +53,7 @@ using static go.golang.org.x.sync.errgroup_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/errgroup/errgroup.go", "errgroup.cs", "ABdIooKUAAIQgoKqooKClAACGKKCpoKiAAEcgIKSgoLovqKC2LiCopSAgpKCguiSAAIWgoKClIKU", "78-101:1;94-99:1.1;119-130:1;123-128:1.1")]
+[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/errgroup/errgroup.go", "errgroup.cs", "ABpIooKUAAQQgoLKooKClAACGKKCpoKiAAEcgIKSgoLovqKC2LiCopSAgpKCguiSAAIWgoKClIKU", "78-101:1;94-99:1.1;119-130:1;123-128:1.1")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.sync;
@@ -84,3 +84,13 @@ public static partial class errgroup_package
     [GoInit] internal static void initᴛᴛimportꓸsync() => builtin.initPackage(typeof(sync_package));
     // </ImportInitializers>
 }
+
+// A Go method is an extension method on its receiver type. The methods of one type are
+// in a class of their own beside the package class, so that a method and a package-level
+// type, constant or variable can share a name as they do in Go. Each class is declared
+// below with the type it holds the methods of; its blocks are in the converted sources,
+// in Go's declaration order.
+
+// <MethodHolders>
+[GoMethodHost(typeof(errgroup_package.Group)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class errgroupᴛGroup;
+// </MethodHolders>

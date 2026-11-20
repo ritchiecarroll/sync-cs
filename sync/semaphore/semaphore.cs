@@ -8,6 +8,7 @@ using list = container.list_package;
 using context = context_package;
 using sync = sync_package;
 using container;
+using static semaphore_package;
 
 partial class semaphore_package {
 
@@ -28,15 +29,17 @@ partial struct Weighted {
     internal list.List waiters;
 }
 
+} partial class semaphoreᴛWeighted {
+
 public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     var done = ctx.Done();
 
     s.mu.Lock();
-    var selᴛ1 = done;
-    switch (trySelect(ᐸꟷ(selᴛ1, ꓸꓸꓸ))) {
-    case 0 when selᴛ1.ꟷᐳ(out _): {
+    var doneᴛ1 = done;
+    switch (trySelect(ᐸꟷ(doneᴛ1, ꓸꓸꓸ))) {
+    case 0 when doneᴛ1.ꟷᐳ(out _): {
         s.mu.Unlock();
         return ctx.Err();
     }
@@ -60,14 +63,14 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
     var elem = Ꮡs.Ꮡwaiters.PushBack(w);
     s.mu.Unlock();
 
-    var selᴛ2 = done;
-    var selᴛ3 = ready;
-    switch (select(ᐸꟷ(selᴛ2, ꓸꓸꓸ), ᐸꟷ(selᴛ3, ꓸꓸꓸ))) {
-    case 0 when selᴛ2.ꟷᐳ(out _): {
+    var doneᴛ2 = done;
+    var readyᴛ1 = ready;
+    switch (select(ᐸꟷ(doneᴛ2, ꓸꓸꓸ), ᐸꟷ(readyᴛ1, ꓸꓸꓸ))) {
+    case 0 when doneᴛ2.ꟷᐳ(out _): {
         s.mu.Lock();
-        var selᴛ4 = ready;
-        switch (trySelect(ᐸꟷ(selᴛ4, ꓸꓸꓸ))) {
-        case 0 when selᴛ4.ꟷᐳ(out _): {
+        var readyᴛ2 = ready;
+        switch (trySelect(ᐸꟷ(readyᴛ2, ꓸꓸꓸ))) {
+        case 0 when readyᴛ2.ꟷᐳ(out _): {
             s.cur -= n;
             Ꮡs.notifyWaiters();
             break;
@@ -83,10 +86,10 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
         s.mu.Unlock();
         return ctx.Err();
     }
-    case 1 when selᴛ3.ꟷᐳ(out _): {
-        var selᴛ5 = done;
-        switch (trySelect(ᐸꟷ(selᴛ5, ꓸꓸꓸ))) {
-        case 0 when selᴛ5.ꟷᐳ(out _): {
+    case 1 when readyᴛ1.ꟷᐳ(out _): {
+        var doneᴛ3 = done;
+        switch (trySelect(ᐸꟷ(doneᴛ3, ꓸꓸꓸ))) {
+        case 0 when doneᴛ3.ꟷᐳ(out _): {
             Ꮡs.Release(n);
             return ctx.Err();
         }
@@ -143,4 +146,4 @@ internal static void notifyWaiters(this ж<Weighted> Ꮡs) {
     }
 }
 
-} // end semaphore_package
+} // end semaphoreᴛWeighted
