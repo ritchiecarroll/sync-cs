@@ -14,6 +14,9 @@
 
 using go;
 using static go.golang.org.x.sync.singleflight_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -55,10 +58,12 @@ using static go.golang.org.x.sync.singleflight_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/singleflight/singleflight.go", "singleflight.cs", "ABMoAAgUgqaCgoKmxoKagpQAF06igoKUgoKClIKCgpSUgoKClIKuooKCgpSCgoKClIKCgpSUqKKCmKSCpoKCgoKmgIaCgpSUmILWpKKCAAAQgsqCoqSCtKqigoI=", "150-180:1;182-200:2;183-196:2.1", "", "", "149:39", "132:64,133:13,169:29,170:21")]
+[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/singleflight/singleflight.go", "singleflight.cs", "ABEoAAYUgqaCgoKmpoKagpQAFU6igoKUgoKClIKCgpSUgoKClIKuooKCgpSCgoKClIKCgpSUqIKCmISCpoKCgoKmgIaCgpSUmIK2lIKCAAAQgsqCgpSClJqigoI=", "150-180:1;182-200:2;183-196:2.1", "", "151=Invoke/1/1/18", "137:31", "122:93,123:9,152:57,153:13")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.sync;
+
+using static go.golang.org.x.sync.singleflight_package;
 
 [GoPackage("singleflight", ImportPath = "golang.org/x/sync/singleflight")]
 public static partial class singleflight_package
@@ -70,9 +75,9 @@ public static partial class singleflight_package
     // via declarations below.
 
     // <TypeAccessibility>
-    internal partial struct call {}
+    [GoBoxViews] internal partial struct call {}
     internal partial struct panicError {}
-    public partial struct Group {}
+    [GoBoxViews] public partial struct Group {}
     public partial struct Result {}
     // </TypeAccessibility>
 
@@ -99,6 +104,23 @@ public static partial class singleflight_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(singleflight_package.Group)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class singleflightᴛGroup;
-[GoMethodHost(typeof(singleflight_package.panicError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class singleflightᴛpanicError;
+[GoMethodHost(typeof(singleflight_package.Group)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class singleflightᴛGroup;
+[GoMethodHost(typeof(singleflight_package.panicError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class singleflightᴛpanicError;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class singleflightᴛGroup {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (any v, error err, bool shared) Do(this ж<Group> Ꮡg, @string key, Func<(any, error)> fn) => singleflight_package.Do⁔(Ꮡg, key, fn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static /*<-*/channel<Result> DoChan(this ж<Group> Ꮡg, @string key, Func<(any, error)> fn) => singleflight_package.DoChan⁔(Ꮡg, key, fn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void doCall(this ж<Group> Ꮡg, ж<call> Ꮡc, @string key, Func<(any, error)> fn) => singleflight_package.doCall⁔(Ꮡg, Ꮡc, key, fn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Forget(this ж<Group> Ꮡg, @string key) => singleflight_package.Forget⁔(Ꮡg, key);
+}
+partial class singleflightᴛpanicError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref panicError p) => singleflight_package.Error⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Unwrap(this ref panicError p) => singleflight_package.Unwrap⁔(ref p);
+}
+// </MethodForwarders>

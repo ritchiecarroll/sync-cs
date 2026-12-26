@@ -8,7 +8,6 @@ using list = container.list_package;
 using context = context_package;
 using sync = sync_package;
 using container;
-using static semaphore_package;
 
 partial class semaphore_package {
 
@@ -29,16 +28,14 @@ partial struct Weighted {
     internal list.List waiters;
 }
 
-} partial class semaphoreᴛWeighted {
-
-public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n) {
+internal static error Acquire⁔(/*this*/ ж<Weighted> Ꮡs, context.Context ctx, int64 n) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     var done = ctx.Done();
 
     s.mu.Lock();
     var doneᴛ1 = done;
-    switch (trySelect(ᐸꟷ(doneᴛ1, ꓸꓸꓸ))) {
+    switch (builtin.trySelect(ᐸꟷ(doneᴛ1, ꓸꓸꓸ))) {
     case 0 when doneᴛ1.ꟷᐳ(out _): {
         s.mu.Unlock();
         return ctx.Err();
@@ -59,7 +56,7 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
     }
 
     var ready = new channel<EmptyStruct>(0);
-    var w = new waiter(n: n, ready: ready);
+    var w = new waiter(n: n, ready: ready.AsSendOnly());
     var elem = Ꮡs.Ꮡwaiters.PushBack(w);
     s.mu.Unlock();
 
@@ -69,7 +66,7 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
     case 0 when doneᴛ2.ꟷᐳ(out _): {
         s.mu.Lock();
         var readyᴛ2 = ready;
-        switch (trySelect(ᐸꟷ(readyᴛ2, ꓸꓸꓸ))) {
+        switch (builtin.trySelect(ᐸꟷ(readyᴛ2, ꓸꓸꓸ))) {
         case 0 when readyᴛ2.ꟷᐳ(out _): {
             s.cur -= n;
             Ꮡs.notifyWaiters();
@@ -88,7 +85,7 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
     }
     case 1 when readyᴛ1.ꟷᐳ(out _): {
         var doneᴛ3 = done;
-        switch (trySelect(ᐸꟷ(doneᴛ3, ꓸꓸꓸ))) {
+        switch (builtin.trySelect(ᐸꟷ(doneᴛ3, ꓸꓸꓸ))) {
         case 0 when doneᴛ3.ꟷᐳ(out _): {
             Ꮡs.Release(n);
             return ctx.Err();
@@ -101,7 +98,7 @@ public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n
     return default;
 }
 
-public static bool TryAcquire(this ж<Weighted> Ꮡs, int64 n) {
+internal static bool TryAcquire⁔(/*this*/ ж<Weighted> Ꮡs, int64 n) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     s.mu.Lock();
@@ -113,7 +110,7 @@ public static bool TryAcquire(this ж<Weighted> Ꮡs, int64 n) {
     return success;
 }
 
-public static void Release(this ж<Weighted> Ꮡs, int64 n) {
+internal static void Release⁔(/*this*/ ж<Weighted> Ꮡs, int64 n) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     s.mu.Lock();
@@ -126,7 +123,7 @@ public static void Release(this ж<Weighted> Ꮡs, int64 n) {
     s.mu.Unlock();
 }
 
-internal static void notifyWaiters(this ж<Weighted> Ꮡs) {
+internal static void notifyWaiters⁔(/*this*/ ж<Weighted> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     for (;;) {
@@ -146,4 +143,4 @@ internal static void notifyWaiters(this ж<Weighted> Ꮡs) {
     }
 }
 
-} // end semaphoreᴛWeighted
+} // end semaphore_package

@@ -10,10 +10,8 @@ using fmt = fmt_package;
 using runtime = runtime_package;
 using debug = go.runtime.debug_package;
 using sync = sync_package;
-using MethodImplAttribute = global::System.Runtime.CompilerServices.MethodImplAttribute;
-using MethodImplOptions = global::System.Runtime.CompilerServices.MethodImplOptions;
+using System.Runtime.CompilerServices;
 using go.runtime;
-using static singleflight_package;
 
 partial class singleflight_package {
 
@@ -24,13 +22,11 @@ partial struct panicError {
     internal slice<byte> stack;
 }
 
-} partial class singleflightᴛpanicError {
-
-internal static @string Error(this ref panicError p) {
+internal static @string Error⁔(/*this*/ ref panicError p) {
     return fmt.Sprintf("%v\n\n%s"u8, p.value, p.stack);
 }
 
-internal static error Unwrap(this ref panicError p) {
+internal static error Unwrap⁔(/*this*/ ref panicError p) {
     var (err, ok) = p.value._<error>(ᐧ);
     if (!ok) {
         return default;
@@ -38,8 +34,6 @@ internal static error Unwrap(this ref panicError p) {
 
     return err;
 }
-
-} partial class singleflight_package {
 
 internal static partial error newPanicError(any v) {
     var stack = debug.Stack();
@@ -69,9 +63,7 @@ partial struct Result {
     public bool Shared;
 }
 
-} partial class singleflightᴛGroup {
-
-public static (any v, error err, bool shared) Do(this ж<Group> Ꮡg, @string key, Func<(any, error)> fn) {
+internal static (any v, error err, bool shared) Do⁔(/*this*/ ж<Group> Ꮡg, @string key, Func<(any, error)> fn) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     g.mu.Lock();
@@ -99,7 +91,7 @@ public static (any v, error err, bool shared) Do(this ж<Group> Ꮡg, @string ke
     return (c.val, c.err, c.dups > 0);
 }
 
-public static partial /*<-*/channel<Result> DoChan(this ж<Group> Ꮡg, @string key, Func<(any, error)> fn) {
+internal static partial /*<-*/channel<Result> DoChan⁔(/*this*/ ж<Group> Ꮡg, @string key, Func<(any, error)> fn) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     var ch = new channel<Result>(1);
@@ -113,7 +105,7 @@ public static partial /*<-*/channel<Result> DoChan(this ж<Group> Ꮡg, @string 
         g.mu.Unlock();
         return ch.AsRecvOnly();
     }
-    var c = Ꮡ(new call(chans: [ch]));
+    var c = Ꮡ(new call(chans: [ch.AsSendOnly()]));
     c.Ꮡwg.Add(1);
     g.m[key] = c;
     g.mu.Unlock();
@@ -123,73 +115,58 @@ public static partial /*<-*/channel<Result> DoChan(this ж<Group> Ꮡg, @string 
     return ch.AsRecvOnly();
 }
 
-internal static void doCall(this ж<Group> Ꮡg, ж<call> c, @string key, Func<(any, error)> fn) {
-    GoFrame ᒐ = default;
-    try {
-        var normalReturn = false;
-        var recovered = false;
+internal static void doCall⁔(/*this*/ ж<Group> Ꮡg, ж<call> c, @string key, Func<(any, error)> fn) { GoFrame ᒐ = default; try {
+    var normalReturn = false;
+    var recovered = false;
 
-        defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-            GoFrame ᒐ = default;
-            try {
-                if (!normalReturn && !recovered) {
-                    c.Value.err = errGoexit;
+    defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*Group).doCall.func1")] () => { GoFrame ᒐ = default; try {
+        if (!normalReturn && !recovered) {
+            c.Value.err = errGoexit;
+        }
+
+        Ꮡg.Value.mu.Lock();
+        defer(Ꮡg.Ꮡmu.Unlock, ref ᒐ);
+        c.Ꮡwg.Done();
+        if (Ꮡg.Value.m[key] == c) {
+            delete(Ꮡg.Value.m, key);
+        }
+
+        {
+            var (e, ok) = c.Value.err._<ж<panicError>>(ᐧ); if (ok) {
+                if (len(c.Value.chans) > 0) {
+                    goǃ(ᴛ1 => throw panic(ᴛ1), e.OrTypedNil());
+                    select();
+                } else {
+                    throw panic(e.OrTypedNil());
                 }
-
-                Ꮡg.Value.mu.Lock();
-                defer(Ꮡg.Ꮡmu.Unlock, ref ᒐ);
-                c.Ꮡwg.Done();
-                if (Ꮡg.Value.m[key] == c) {
-                    delete(Ꮡg.Value.m, key);
-                }
-
-                {
-                    var (e, ok) = c.Value.err._<ж<panicError>>(ᐧ); if (ok) {
-                        if (len(c.Value.chans) > 0) {
-                            goǃ(ᴛ1 => throw panic(ᴛ1), e.OrTypedNil());
-                            select();
-                        } else {
-                            throw panic(e.OrTypedNil());
-                        }
-                    } else if (AreEqual(c.Value.err, errGoexit)) {
-                    } else {
-                        foreach (var (_, ch) in range(c.Value.chans)) {
-                            ch.ᐸꟷ(new Result(c.Value.val, c.Value.err, c.Value.dups > 0));
-                        }
-                    }
+            } else if (AreEqual(c.Value.err, errGoexit)) {
+            } else {
+                foreach (var (_, ch) in range(c.Value.chans)) {
+                    ch.ᐸꟷ(new Result(c.Value.val, c.Value.err, c.Value.dups > 0));
                 }
             }
-            catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-            finally { ᒐ.Run(); }
+        }
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }, ref ᒐ);
+
+    func([GoFunc("(*Group).doCall.func2")] () => { GoFrame ᒐ = default; try {
+        defer([GoFunc("(*Group).doCall.func2.1")] () => {
+            if (!normalReturn) {
+                var r = recover(); if (r != nil) {
+                    c.Value.err = newPanicError(r);
+                }
+            }
         }, ref ᒐ);
 
-        func(() => {
-            GoFrame ᒐ = default;
-            try {
-                defer(() => {
-                    if (!normalReturn) {
-                        var r = recover(); if (r != nil) {
-                            c.Value.err = newPanicError(r);
-                        }
-                    }
-                }, ref ᒐ);
+        (c.Value.val, c.Value.err) = fn();
+        normalReturn = true;
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } })();
 
-                (c.Value.val, c.Value.err) = fn();
-                normalReturn = true;
-            }
-            catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-            finally { ᒐ.Run(); }
-        })();
-
-        if (!normalReturn) {
-            recovered = true;
-        }
+    if (!normalReturn) {
+        recovered = true;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-public static void Forget(this ж<Group> Ꮡg, @string key) {
+internal static void Forget⁔(/*this*/ ж<Group> Ꮡg, @string key) {
     ref var g = ref Ꮡg.DerefOrNull();
 
     g.mu.Lock();
@@ -197,4 +174,4 @@ public static void Forget(this ж<Group> Ꮡg, @string key) {
     g.mu.Unlock();
 }
 
-} // end singleflightᴛGroup
+} // end singleflight_package

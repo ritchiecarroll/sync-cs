@@ -10,10 +10,14 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using context = go.context_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.golang.org.x.sync.semaphore_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -53,10 +57,13 @@ using static go.golang.org.x.sync.semaphore_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/semaphore/semaphore.go", "semaphore.cs", "ABMqgoIACx6ilIKsgsaKgoKmhIKCpoKCgpS0gqiCtIKEgraCrqSCxsyigoKClIKoooKCgoKUgqaigoKCpoIAABimgoI=")]
+[assembly: GoPositionMap("golang.org/x/sync@v0.19.0/semaphore/semaphore.go", "semaphore.cs", "ABIqgoIACR6ilIKsgsaKgoKmhIKCpoKCgpS0gqiCtIKEgraCrqSCxsyigoKClIKoooKCgoKUgqaigoKCpoIAABimgoI=")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.sync;
+
+using static go.golang.org.x.sync.semaphore_package;
+using context = go.context_package;
 
 [GoPackage("semaphore", ImportPath = "golang.org/x/sync/semaphore")]
 public static partial class semaphore_package
@@ -69,7 +76,7 @@ public static partial class semaphore_package
 
     // <TypeAccessibility>
     internal partial struct waiter {}
-    public partial struct Weighted {}
+    [GoBoxViews] public partial struct Weighted {}
     // </TypeAccessibility>
 
     // Go initializes an imported package before the importing package, for every import
@@ -91,5 +98,18 @@ public static partial class semaphore_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(semaphore_package.Weighted)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class semaphoreᴛWeighted;
+[GoMethodHost(typeof(semaphore_package.Weighted)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class semaphoreᴛWeighted;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class semaphoreᴛWeighted {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Acquire(this ж<Weighted> Ꮡs, context.Context ctx, int64 n) => semaphore_package.Acquire⁔(Ꮡs, ctx, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool TryAcquire(this ж<Weighted> Ꮡs, int64 n) => semaphore_package.TryAcquire⁔(Ꮡs, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Release(this ж<Weighted> Ꮡs, int64 n) => semaphore_package.Release⁔(Ꮡs, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void notifyWaiters(this ж<Weighted> Ꮡs) => semaphore_package.notifyWaiters⁔(Ꮡs);
+}
+// </MethodForwarders>
